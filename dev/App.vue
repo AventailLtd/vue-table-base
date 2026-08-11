@@ -1,6 +1,6 @@
 <template>
   <div>
-    <table-base :items="getItems()" :fields="fields" :order-by="orderBy" row-clickable @orderChanged="orderChanged" @rowClicked="onRowClicked">
+    <table-base :items="getItems()" :fields="fields" :order-by="orderBy" :sort-desc="sortDesc" row-clickable @orderChanged="orderChanged" @rowClicked="onRowClicked">
       <template #sortIconAsc>
         <small>
           (active asc)

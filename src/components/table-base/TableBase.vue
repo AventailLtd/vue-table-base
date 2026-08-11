@@ -118,6 +118,13 @@ export default {
       default: null,
     },
     /**
+     * Sort is descending
+     */
+    sortDesc: {
+      type: Boolean,
+      default: false,
+    },
+    /**
      * Table class
      */
     tableClass: {
@@ -167,14 +174,6 @@ export default {
       default: null,
     },
   },
-  data() {
-    return {
-      /**
-       * Sort is desc or not. Default not defined.
-       */
-      sortDesc: null,
-    }
-  },
   methods: {
     /**
      * @param item
@@ -215,44 +214,16 @@ export default {
       return field.sort === undefined || field.sort
     },
     /**
-     * Is sort defined?
-     *
-     * @returns {boolean}
-     */
-    isSortDescDefined() {
-      return this.sortDesc !== null
-    },
-    /**
-     * Set sort desc.
-     *
-     * @param field
-     */
-    setSortDesc(field) {
-      if (this.isSortDescDefined() && !this.isOrderByChanged(field)) {
-        this.sortDesc = !this.sortDesc
-        return
-      }
-
-      this.sortDesc = false // default (first click) sort is ASC
-    },
-    /**
-     * Is order by changed?
-     *
-     * @param field
-     * @returns {boolean}
-     */
-    isOrderByChanged(field) {
-      return this.orderBy !== field
-    },
-    /**
      * Table head clicked.
      */
     onHeadClick(field) {
       if (!this.isSortableField(field)) {
         return
       }
-      this.setSortDesc(field.key)
-      this.$emit('orderChanged', { sortDesc: this.sortDesc, orderBy: field.key })
+
+      // Previously sorted field reverse the order, otherwise set to ascending
+      const sortDesc = this.orderBy === field.key ? !this.sortDesc : false
+      this.$emit('orderChanged', { sortDesc, orderBy: field.key })
     },
     /**
      * Table row clicked
